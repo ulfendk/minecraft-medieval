@@ -48,8 +48,18 @@ function damageSensor(m) {
   return triggers.length ? { 'minecraft:damage_sensor': { triggers } } : {};
 }
 
-/** A sword: melee. A bow: fire arrows from a distance. No attack: nothing. */
+/** A sword: melee. A bow: fire arrows from a distance. Breath: bursts of fireballs (the dragon). No attack: nothing. */
 function attack(m) {
+  if (m.weapon?.type === 'breath') {
+    const w = m.weapon;
+    return {
+      'minecraft:shooter': { def: 'minecraft:small_fireball' },
+      'minecraft:behavior.ranged_attack': {
+        priority: 3, attack_interval_min: w.interval[0], attack_interval_max: w.interval[1], attack_radius: w.range, speed_multiplier: 1.0,
+        burst_shots: w.burst, burst_interval: 0.3,
+      },
+    };
+  }
   if (m.weapon?.type === 'bow') {
     const w = m.weapon;
     return {
@@ -167,7 +177,7 @@ export function buildEntity(m) {
     spawned.push(group('ungifted'));
   }
   // Wanderers despawn; residents of a castle (the script that calls them up fires `settle`) stay put.
-  if (m.kind !== 'hostile') {
+  if (m.kind !== 'hostile' || m.resident) {
     groups[group('wanderer')] = { 'minecraft:despawn': { despawn_from_distance: {} } };
     events[group('settle')] = { remove: { component_groups: [group('wanderer')] } };
     if (m.spawn.length) spawned.push(group('wanderer'));
@@ -189,7 +199,10 @@ export function buildEntity(m) {
     'minecraft:is_hidden_when_invisible': {},
     'minecraft:breathable': { total_supply: 15, suffocate_time: 0 },
     'minecraft:pushable': { is_pushable: true, is_pushable_by_piston: true },
-    ...(hostile ? { 'minecraft:despawn': { despawn_from_distance: {} } } : {}),
+    ...(hostile && !m.resident ? { 'minecraft:despawn': { despawn_from_distance: {} } } : {}),
+    // A guard (the dragon) keeps to where it was put: its lair.
+    ...(m.guard ? { 'minecraft:home': { restriction_radius: m.guard, restriction_type: 'random_movement' }, 'minecraft:behavior.go_home': { priority: 4, interval: 60, speed_multiplier: 1.0, goal_radius: 4 } } : {}),
+    ...(m.traits.fireImmune ? { 'minecraft:fire_immune': {} } : {}),
     'minecraft:conditional_bandwidth_optimization': {},
     'minecraft:hurt_on_condition': { damage_conditions: [{ filters: { test: 'in_lava', subject: 'self' }, cause: 'lava', damage_per_tick: 4 }] },
     ...(m.ride ? { 'minecraft:variable_max_auto_step': { base_value: 1.0625, jump_prevented_value: 1.0625 } } : {}),

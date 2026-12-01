@@ -10,6 +10,7 @@ import { gzipSync } from 'node:zlib';
 
 import { NS } from '../src/lib/constants.mjs';
 import { CASTLE, castleLayout, TOWER, towerLayout } from '../src/castle.mjs';
+import { LAIR, lairLayout } from '../src/lair.mjs';
 
 const TAG = { end: 0, byte: 1, int: 3, double: 6, string: 8, list: 9, compound: 10 };
 /** The block version the Bedrock palette is written for (1.21.60); newer games update it. */
@@ -166,7 +167,15 @@ const BLOCKS = {
   shield: facing('heraldic_shield', 'south'),
   portcullis: facing('portcullis', 'south', { bedrock: { [`${NS}:open`]: byte(0) }, java: { open: 'false', powered: 'false' } }),
   // Java places the residents with the structure; Bedrock needs a marker block.
+  stone_rock: same('minecraft:stone'),
+  andesite: same('minecraft:andesite'),
+  mossy_cobble: same('minecraft:mossy_cobblestone'),
+  raw_gold: same('minecraft:raw_gold_block'),
+  bone: { bedrock: ['minecraft:bone_block', { pillar_axis: 'y', deprecated: 0 }], java: ['minecraft:bone_block', { axis: 'y' }] },
+  magma: same('minecraft:magma'),
+  cobweb: { bedrock: ['minecraft:web'], java: ['minecraft:cobweb'] },
   castle_heart: { bedrock: [own('castle_heart')], java: [own('castle_flagstones')] },
+  lair_heart: { bedrock: [own('lair_heart')], java: ['minecraft:cobblestone'] },
   tower_heart: { bedrock: [own('tower_heart')], java: [own('castle_flagstones')] },
 };
 
@@ -193,6 +202,23 @@ export const CHEST_TABLES = {
       { item: 'diamond', min: 1, max: 1, weight: 1 },
     ],
   },
+  hoard: {
+    rolls: [6, 9],
+    entries: [
+      { item: 'gold_ingot', min: 4, max: 12, weight: 14 },
+      { item: 'gold_block', min: 1, max: 3, weight: 6 },
+      { item: 'emerald', min: 2, max: 8, weight: 10 },
+      { item: 'diamond', min: 1, max: 3, weight: 6 },
+      { item: 'golden_apple', min: 1, max: 2, weight: 5 },
+      { item: 'enchanted_golden_apple', min: 1, max: 1, weight: 1 },
+      { item: 'golden_horse_armor', min: 1, max: 1, weight: 3 },
+      { item: own('crown'), min: 1, max: 1, weight: 2 },
+      { item: own('dragon_scale'), min: 1, max: 4, weight: 5 },
+      { item: own('knights_sword'), min: 1, max: 1, weight: 2 },
+      { item: own('knights_plate_chestplate'), min: 1, max: 1, weight: 2 },
+      { item: own('royal_reward'), min: 1, max: 2, weight: 3 },
+    ],
+  },
   tower: {
     rolls: [3, 5],
     entries: [
@@ -212,6 +238,7 @@ export const CHEST_TABLES = {
  */
 export const STRUCTURES = {
   castle: { layout: castleLayout, spec: CASTLE, chests: { chest: 'castle' }, marker: own('castle_heart'), markerFloor: own('castle_flagstones') },
+  dragon_lair: { layout: lairLayout, spec: LAIR, chests: { chest: 'hoard' }, marker: own('lair_heart'), markerFloor: 'minecraft:cobblestone' },
   castle_tower: { layout: towerLayout, spec: TOWER, chests: { chest: 'tower' }, marker: own('tower_heart'), markerFloor: own('castle_flagstones'), kitOnly: true },
 };
 
@@ -289,4 +316,4 @@ export function javaTemplate(name) {
   return gzipSync(writeNbt(root, { little: false }));
 }
 
-export { CASTLE, TOWER };
+export { CASTLE, LAIR, TOWER };

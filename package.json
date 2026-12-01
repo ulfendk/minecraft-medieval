@@ -1,6 +1,6 @@
 {
   "name": "knights-and-castles",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Knights & Castles: stone castles, knights and Black Knights, archers with fire arrows, the King and the Princess, warhorses, swords and armour, and trebuchets and catapults that hurl stones. A Minecraft Bedrock add-on and Java Edition mod.",
   "private": true,
   "type": "module",

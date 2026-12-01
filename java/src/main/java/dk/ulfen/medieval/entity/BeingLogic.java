@@ -78,13 +78,14 @@ public final class BeingLogic {
 		goals.addGoal(0, new FloatGoal(this.mob));
 		if (this.mob instanceof TamableAnimal tame && s.ride() == null) goals.addGoal(1, new SitWhenOrderedToGoal(tame));
 		if (!fights) goals.addGoal(1, new PanicGoal(this.mob, 1.3));
-		if (s.archer() && this.mob instanceof RangedAttackMob ranged) {
+		if (s.ranged() && this.mob instanceof RangedAttackMob ranged) {
 			Species.Weapon w = s.weapon();
 			goals.addGoal(3, new RangedAttackGoal(ranged, 1.0, Math.round(w.intervalMin() * 20), Math.round(w.intervalMax() * 20), w.range()));
 		} else if (fights) {
 			goals.addGoal(3, new MeleeAttackGoal(this.mob, 1.25, true));
 		}
 		if (this.mob instanceof TamableAnimal tame) goals.addGoal(5, new FollowOwnerGoal(tame, 1.1, 10.0F, 3.0F));
+		if (s.guard() > 0) goals.addGoal(4, new net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal(this.mob, 1.0));
 		goals.addGoal(8, new WaterAvoidingRandomStrollGoal(this.mob, 0.8));
 		goals.addGoal(9, new LookAtPlayerGoal(this.mob, Player.class, 8.0F));
 		goals.addGoal(10, new RandomLookAroundGoal(this.mob));
@@ -105,9 +106,20 @@ public final class BeingLogic {
 		}
 	}
 
-	/** An archer looses a fire arrow at `target` (RangedAttackMob). */
+	private int burstLeft;
+	private int burstDelay;
+	private @org.jspecify.annotations.Nullable LivingEntity burstTarget;
+
+	/** RangedAttackGoal fired: an archer looses a fire arrow; a dragon starts a burst of fireballs (shot in tick()). */
 	public void shootAt(LivingEntity target) {
 		if (!(this.mob.level() instanceof ServerLevel level)) return;
+		if (s().weapon().type().equals("breath")) {
+			this.burstTarget = target;
+			this.burstLeft = s().weapon().burst();
+			this.burstDelay = 0;
+			this.being.playAction("attack");
+			return;
+		}
 		FireArrow arrow = new FireArrow(MedievalRegistry.FIRE_ARROW, this.mob, level, new ItemStack(MedievalRegistry.item("fire_arrow")), null);
 		double dx = target.getX() - this.mob.getX();
 		double dz = target.getZ() - this.mob.getZ();
@@ -117,6 +129,27 @@ public final class BeingLogic {
 		level.addFreshEntity(arrow);
 		this.mob.playSound(SoundEvents.SKELETON_SHOOT, 1.0F, 1.0F / (this.mob.getRandom().nextFloat() * 0.4F + 0.8F));
 		this.being.playAction("attack");
+	}
+
+	/** A dragon's fireball at its target, from its jaws. */
+	private void breathe(ServerLevel level, LivingEntity target) {
+		Vec3 mouth = this.mob.position().add(this.mob.getLookAngle().scale(this.mob.getBbWidth() * 0.6)).add(0, this.mob.getBbHeight() * 0.8, 0);
+		Vec3 dir = target.position().add(0, target.getBbHeight() / 2, 0).subtract(mouth).normalize();
+		var ball = new net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball(level, this.mob,
+			dir.add(this.mob.getRandom().triangle(0, 0.06), this.mob.getRandom().triangle(0, 0.06), this.mob.getRandom().triangle(0, 0.06)));
+		ball.setPos(mouth);
+		level.addFreshEntity(ball);
+		this.mob.playSound(SoundEvents.BLAZE_SHOOT, 1.4F, 0.6F);
+	}
+
+	/** Every tick: the rest of a burst of fire, and a guard keeps to its home (the dragon's lair). */
+	public void tick(ServerLevel level) {
+		if (this.burstLeft > 0 && --this.burstDelay <= 0) {
+			if (this.burstTarget != null && this.burstTarget.isAlive()) breathe(level, this.burstTarget);
+			this.burstLeft--;
+			this.burstDelay = 6;
+		}
+		if (s().guard() > 0 && !this.mob.hasHome()) this.mob.setHomeTo(this.mob.blockPosition(), s().guard());
 	}
 
 	// ---------------------------------------------------------------- sounds and animations

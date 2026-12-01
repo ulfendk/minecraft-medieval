@@ -1,9 +1,9 @@
 // The folk of the castles: knights in shining armour and the Black Knights who
 // raid at night, the archers on the walls and the raiders' archers with their
-// fire arrows, the King on his throne, the Princess in her tower, and the great
-// warhorses the knights ride.
-import { beingAnims, quadAnims } from '../lib/anim.mjs';
-import { addCubes, helm, hold, humanoid, shield } from '../lib/giant.mjs';
+// fire arrows, the King on his throne, the Princess in her tower, the great
+// warhorses the knights ride – and the dragons on their hoards of gold.
+import { beingAnims, monsterAnims, quadAnims } from '../lib/anim.mjs';
+import { addCubes, giant, helm, hold, horn, humanoid, shield } from '../lib/giant.mjs';
 import { eyes, frontEyes, legs4 } from '../lib/parts.mjs';
 import { fur, gradient, mottle, region, spots, stripes, underside } from '../lib/texture.mjs';
 
@@ -469,3 +469,106 @@ export const warhorse = {
   },
   anims: quadAnims(horseModel, { swing: 24, walkLength: 1.2, runLength: 0.55 }),
 };
+
+// ---------------------------------------------------------------- the dragon
+
+// A great red dragon (a wyvern: two legs and two wings) with a crest of ivory horns,
+// a spiked tail, a golden belly and glowing yellow eyes. It lies on its hoard of gold in
+// its lair and never strays far from it: whoever comes near is met with fire.
+const dragonBody = giant({
+  legW: 6, legGap: 4, thighH: 10, shinH: 9, footL: 9,
+  pelvisW: 14, pelvisH: 9, pelvisD: 12,
+  chestW: 16, chestH: 16, chestD: 14, lean: 40,
+  headW: 10, headH: 9, headD: 16, headSink: -4, headFwd: 9,
+  headMarks: [
+    { face: 'left', x: 10, y: 2, w: 2, h: 1, color: '#ffd83a', glow: true },
+    { face: 'right', x: 4, y: 2, w: 2, h: 1, color: '#ffd83a', glow: true },
+    { face: 'front', x: 2, y: 5, w: 1, h: 1, color: '#2a0a08' },
+    { face: 'front', x: 6, y: 5, w: 1, h: 1, color: '#2a0a08' },
+  ],
+  jaw: { w: 8, h: 3, d: 14, open: 10 },
+  armW: 4, upperH: 10, foreH: 9, handW: 5, handH: 4, armSplay: 10,
+  claws: { n: 3, len: 3 },
+  tail: { w: 6, l: 30, tip: 5 },
+  wings: { span: 34, h: 26 },
+});
+{
+  const { headTop, headFront, headBottom, chestTop, bodyTop } = dragonBody.at;
+  addCubes(dragonBody, 'head', [
+    // Horns sweeping back from the brow, and a row of spikes down the crest.
+    ...horn([3, headTop - 1, headFront + 12], 1, { segments: 3, size: 3, rise: 3, out: 0.8, back: 1.2, mat: 'horn' }),
+    ...horn([-3, headTop - 1, headFront + 12], -1, { segments: 3, size: 3, rise: 3, out: 0.8, back: 1.2, mat: 'horn' }),
+    { origin: [-1, headTop, headFront + 3], size: [2, 2, 2], mat: 'horn' },
+    { origin: [-1, headTop, headFront + 7], size: [2, 3, 2], mat: 'horn' },
+    // Nostrils smoking at the end of the snout.
+    { origin: [-4, headBottom + 6, headFront - 0.5], size: [8, 2, 1], mat: 'snout' },
+  ]);
+  addCubes(dragonBody, 'chest', [
+    // The neck up to the head, and spikes down the back.
+    { origin: [-4, chestTop - 3, -10], size: [8, 8, 9], mat: 'body' },
+    { origin: [-1, chestTop, 0], size: [2, 3, 3], mat: 'horn' },
+    { origin: [-1, chestTop - 6, 5], size: [2, 3, 3], mat: 'horn' },
+    { origin: [-1, bodyTop + 4, 6], size: [2, 3, 3], mat: 'horn' },
+  ]);
+}
+
+export const dragon = {
+  id: 'dragon',
+  name: 'Dragon',
+  kind: 'hostile',
+  size: [2.6, 3.6],
+  health: 200,
+  speed: 0.22,
+  attack: 12,
+  armor: 12,
+  knockbackResistance: 1,
+  followRange: 32,
+  xp: 150,
+  // Fire: a burst of fireballs every few seconds, from up to `range` blocks.
+  weapon: { type: 'breath', interval: [2.5, 4], range: 24, burst: 3 },
+  // It keeps to its lair: it never wanders more than `guard` blocks from where it was put.
+  guard: 14,
+  resident: true,
+  traits: { noFall: true, fireImmune: true },
+  spawn: [],
+  loot: [
+    { item: 'medieval:dragon_scale', min: 4, max: 8, chance: 1 },
+    { item: 'gold_ingot', min: 6, max: 16, chance: 1 },
+    { item: 'diamond', min: 1, max: 3, chance: 1 },
+  ],
+  sounds: { ambient: 'mob.enderdragon.growl', hurt: 'mob.enderdragon.hit', death: 'mob.blaze.death', step: 'mob.irongolem.walk', pitch: [0.7, 0.8], interval: 10 },
+  egg: ['#9a1c14', '#e8b830'],
+  runSpeed: 3,
+  model: dragonBody,
+  materials: {
+    head: { base: '#a01c14', layers: [mottle(0.12), spots('#7a120c', { size: 2, radius: 0.25 })] },
+    snout: '#6a0e0a',
+    jaw: { base: '#a01c14', layers: [region('#f0e8d0', ({ face, j }) => face !== 'bottom' && j === 0)] },
+    body: { base: '#a01c14', layers: [mottle(0.12), spots('#7a120c', { size: 2, radius: 0.25 }), underside('#e8b030', { y: 26 })] },
+    limb: { base: '#8a1810', layers: [mottle(0.12), spots('#6a0e0a', { size: 2, radius: 0.25 })] },
+    hand: '#7a140e',
+    foot: '#7a140e',
+    claw: '#f0e8d0',
+    horn: { base: '#e8dcc0', layers: [gradient('#a89a7a', { axis: 1, from: 50, to: 70 })] },
+    tail: { base: '#a01c14', layers: [mottle(0.12), spots('#7a120c', { size: 2, radius: 0.25 })] },
+    tailtip: '#e8dcc0',
+    wingbone: '#7a140e',
+    wing: { base: '#6a1410', layers: [mottle(0.1, { scale: 3 }), stripes('#8a1c14', { axis: 0, period: 6, width: 0.2, warp: 0 })] },
+  },
+  anims: null,
+};
+{
+  const a = monsterAnims(dragonBody, { swing: 18, walkLength: 1.6, runLength: 1.0, roar: true });
+  // Breathing fire: rear back, then thrust the head forward with the jaws wide.
+  a.attack = {
+    animation_length: 1.0,
+    bones: {
+      chest: { rotation: { '0.0': [0, 0, 0], '0.3': [-15, 0, 0], '0.5': [10, 0, 0], '1.0': [0, 0, 0] } },
+      head: { rotation: { '0.0': [0, 0, 0], '0.3': [-20, 0, 0], '0.5': [15, 0, 0], '0.85': [15, 0, 0], '1.0': [0, 0, 0] } },
+      jaw: { rotation: { '0.0': [0, 0, 0], '0.4': [35, 0, 0], '0.85': [35, 0, 0], '1.0': [0, 0, 0] } },
+      wing_l: { rotation: { '0.0': [0, 0, 0], '0.3': [0, -25, -25], '1.0': [0, 0, 0] } },
+      wing_r: { rotation: { '0.0': [0, 0, 0], '0.3': [0, 25, 25], '1.0': [0, 0, 0] } },
+    },
+  };
+  dragon.anims = a;
+}

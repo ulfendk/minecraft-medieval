@@ -25,6 +25,10 @@ const BEDROCK_TO_JAVA_SOUNDS = {
   'mob.horse.hit': 'entity.horse.hurt',
   'mob.horse.death': 'entity.horse.death',
   'mob.horse.soft': 'entity.horse.step',
+  'mob.enderdragon.growl': 'entity.ender_dragon.growl',
+  'mob.enderdragon.hit': 'entity.ender_dragon.hurt',
+  'mob.blaze.death': 'entity.blaze.death',
+  'mob.irongolem.walk': 'entity.iron_golem.step',
   'step.cloth': 'block.wool.step',
   'step.stone': 'block.stone.step',
 };
@@ -59,11 +63,12 @@ function speciesRecord(m) {
     armor: m.armor ?? 0,
     gift: m.gift ? { wants: m.gift.wants.map(javaItem), gives: javaItem(m.gift.gives), cooldown: m.gift.cooldown ?? 0, message: m.gift.message } : null,
     tame: m.tame ? { items: m.tame.items.map(javaItem), chance: m.tame.chance } : null,
-    weapon: m.weapon ? { type: m.weapon.type, intervalMin: m.weapon.interval[0], intervalMax: m.weapon.interval[1], range: m.weapon.range } : null,
+    weapon: m.weapon ? { type: m.weapon.type, intervalMin: m.weapon.interval[0], intervalMax: m.weapon.interval[1], range: m.weapon.range, burst: m.weapon.burst ?? 1 } : null,
+    guard: m.guard ?? 0,
     hunts: m.hunts ?? [],
     ride: m.ride ? { speed: m.ride.speed, seat: m.ride.seat[1], charge: m.ride.charge } : null,
     barding: m.barding ?? null,
-    traits: { noFall: !!m.traits.noFall },
+    traits: { noFall: !!m.traits.noFall, fireImmune: !!m.traits.fireImmune },
     sounds: {
       ambient: javaSound(m.sounds.ambient), hurt: javaSound(m.sounds.hurt), death: javaSound(m.sounds.death), step: javaSound(m.sounds.step),
       pitchMin: m.sounds.pitch[0], pitchMax: m.sounds.pitch[1], interval: m.sounds.interval,
@@ -145,8 +150,11 @@ const chestLoot = (t) => ({
   }],
 });
 
-/** Where the castle generates on Java: plains and meadows. */
-const JAVA_WHERE = { castle: ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:meadow'] };
+/** Where the castle (plains and meadows) and the dragon's lair (forests, taigas, windswept hills) generate on Java. */
+const JAVA_WHERE = {
+  castle: ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:meadow'],
+  dragon_lair: ['#minecraft:is_forest', '#minecraft:is_taiga', 'minecraft:windswept_hills', 'minecraft:windswept_forest', 'minecraft:windswept_gravelly_hills'],
+};
 
 /**
  * The castle and the kit tower as structure templates (with their residents in them);
@@ -180,7 +188,7 @@ async function buildStructures(D) {
     await write(join(D, 'worldgen', 'structure_set', `${name}.json`), {
       structures: [{ structure: `${NS}:${name}`, weight: 1 }],
       placement: {
-        type: 'minecraft:random_spread', spacing: st.spec.javaSpacing, separation: st.spec.javaSeparation, salt: 1201270931,
+        type: 'minecraft:random_spread', spacing: st.spec.javaSpacing, separation: st.spec.javaSeparation, salt: name === 'castle' ? 1201270931 : 1201270947,
         exclusion_zone: { other_set: 'minecraft:villages', chunk_count: 4 },
       },
     });

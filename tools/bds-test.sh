@@ -57,6 +57,7 @@ send() { docker exec -u 0 "$NAME" send-command "$@"; }
 send tickingarea add circle 0 0 0 4 medieval_test true
 send tickingarea add circle -45 0 45 3 medieval_castle true
 send tickingarea add circle 20 0 -70 3 medieval_siege true
+send tickingarea add circle 42 0 42 2 medieval_lair true
 send gamerule dodaylightcycle false
 send gamerule domobspawning false
 send difficulty easy
@@ -74,7 +75,7 @@ send scriptevent medieval:castletest
 # The castle, tower and siege tests wait for the marker blocks to tick and the boulder to land (up to 30 s).
 for _ in $(seq 1 30); do
   sleep 2
-  [ "$(docker logs "$NAME" 2>&1 | grep -cE "(castle|tower|siege|warhorse) (PASS|FAIL)")" -ge 4 ] && break
+  [ "$(docker logs "$NAME" 2>&1 | grep -cE "(castle|tower|siege|warhorse|lair) (PASS|FAIL)")" -ge 5 ] && break
 done
 LOG=$(docker logs "$NAME" 2>&1)
 echo "$LOG" | grep -iE "knights|medieval|error|warn|\[Scripting\]" | grep -vE "send-command|^\s*$" | tail -100 || true
@@ -86,7 +87,7 @@ passes=$(echo "$LOG" | grep -c "selftest PASS" || true)
 if echo "$LOG" | grep -q "selftest FAIL" || [ "$passes" -lt 1 ]; then
   echo "FAIL: the self test did not pass"; exit 1
 fi
-for t in castle tower siege warhorse; do
+for t in castle tower siege warhorse lair; do
   if ! echo "$LOG" | grep -q "$t PASS"; then
     echo "FAIL: the $t test did not pass"; exit 1
   fi

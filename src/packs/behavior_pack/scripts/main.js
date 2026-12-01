@@ -115,6 +115,18 @@ function castleTest() {
     });
   }
 
+  // The dragon's lair: the dragon comes and lies on its hoard.
+  const lair = world.structureManager.get(`${NS}:dragon_lair`);
+  if (!lair) console.log(`${LOG} lair FAIL: no dragon_lair structure`);
+  else {
+    const at = { x: 30, y: -64, z: 30 };
+    world.structureManager.place(lair, dim, at);
+    waitFor('lair', () => {
+      const dragons = dim.getEntities({ type: `${NS}:dragon`, location: { x: at.x + 12.5, y: at.y + 4, z: at.z + 12.5 }, maxDistance: 16 }).length;
+      return dragons === 1 ? [] : [`${dragons} dragons in the lair, expected 1`];
+    });
+  }
+
   const tower = safely(() => buildTower(dim, { x: 20, y: -60, z: -40 }, { check: false }));
   if (!tower) console.log(`${LOG} tower FAIL: could not build the tower`);
   else {

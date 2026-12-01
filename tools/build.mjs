@@ -141,16 +141,17 @@ const NATURAL_GROUND = [
 ].map((b) => (b.includes(':') ? b : `minecraft:${b}`));
 
 const biomeTag = (value, operator = '==') => ({ test: 'has_biome_tag', operator, value });
-/** Where the castle generates on Bedrock: plains and meadows. */
+/** Where the castle (plains and meadows) and the dragon's lair (forests, taigas, windswept hills) generate on Bedrock. */
 const BEDROCK_WHERE = {
   castle: { all_of: [biomeTag('overworld'), { any_of: [biomeTag('plains'), biomeTag('meadow')] }, biomeTag('ocean', '!='), biomeTag('river', '!='), biomeTag('frozen', '!=')] },
+  dragon_lair: { all_of: [biomeTag('overworld'), { any_of: [biomeTag('forest'), biomeTag('taiga'), biomeTag('extreme_hills')] }, biomeTag('ocean', '!='), biomeTag('river', '!='), biomeTag('frozen', '!='), biomeTag('mesa', '!=')] },
 };
 
 /** The marker block of a structure (Bedrock): it calls up the residents and becomes the floor. */
 async function writeMarker(st) {
   // The marker looks like the floor and turns into it once the residents have come.
   const id = st.marker.split(':')[1];
-  const floorTexture = st.markerFloor.startsWith(`${NS}:`) ? `${NS}_${st.markerFloor.split(':')[1]}` : 'planks_spruce';
+  const floorTexture = st.markerFloor.startsWith(`${NS}:`) ? `${NS}_${st.markerFloor.split(':')[1]}` : 'cobblestone';
   await write(join(BP, 'blocks', `${id}.json`), {
     format_version: '1.21.90',
     'minecraft:block': {
@@ -278,6 +279,8 @@ export async function build({ quiet = false } = {}) {
     await write(join(RP, 'textures', 'blocks', NS, `${name}.png`), png);
     terrain[`${NS}_${name}`] = { textures: `textures/blocks/${NS}/${name}` };
   }
+  // The lair's marker borrows the vanilla cobblestone texture.
+  terrain.cobblestone = { textures: 'textures/blocks/cobblestone' };
   await write(join(RP, 'textures', 'terrain_texture.json'), { resource_pack_name: NS, texture_name: 'atlas.terrain', padding: 8, num_mip_levels: 4, texture_data: terrain });
   const blockSounds = { format_version: '1.21.40', ...Object.fromEntries(Object.values(STRUCTURES).map((st) => [st.marker, { sound: 'stone' }])) };
   for (const b of blocks) {

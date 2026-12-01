@@ -1,6 +1,6 @@
 # Knights & Castles
 
-A Minecraft **Bedrock Edition** add-on and **Java Edition** (Fabric) mod of medieval battles: stone castles with a King on his throne and a Princess in her tower, knights in shining armour and the Black Knights who raid at night, archers with fire arrows, warhorses and lances, swords and plate armour – and trebuchets and catapults that hurl boulders at the walls.
+A Minecraft **Bedrock Edition** add-on and **Java Edition** (Fabric) mod of medieval battles: stone castles with a King on his throne and a Princess in her tower, knights in shining armour and the Black Knights who raid at night, archers with fire arrows, warhorses and lances, swords and plate armour, trebuchets and catapults that hurl boulders at the walls – and dragons guarding their hoards of gold.
 
 **Download and info: https://ulfendk.github.io/minecraft-medieval/** (på dansk: https://ulfendk.github.io/minecraft-medieval/da/)
 
@@ -16,10 +16,14 @@ A Minecraft **Bedrock Edition** add-on and **Java Edition** (Fabric) mod of medi
 | Raider Archer | Hostile | With the Black Knights | Masked, with a longbow and fire arrows |
 | King | Peaceful | The castle's throne room | A gold ingot for a Royal Reward (once a minute) |
 | Princess | Peaceful | Her tower in the castle | A flower for a golden apple (once a minute) |
+| Dragon | Hostile | Its lair in forests, taigas and windswept hills | Lies on its hoard of gold and never strays far from it; bursts of fire for whoever comes near. Drops Dragon Scales, gold and diamonds |
 | Warhorse | Can be won over (golden apple) | Plains, meadows, savannas, castle stables | Use it with an empty hand to ride. Faster and tougher than a horse; at a gallop it runs down what is in its way. Wears Warhorse Barding |
 
 ### The castle
 Rare, on plains and meadows: a curtain wall with battlements and a tower at each corner, a gatehouse with a portcullis (use it to raise it), a courtyard with stables and a well, and the keep – the throne room with the King, the armoury and the treasury chests, and the Princess at the top of her tower. Two knights guard the courtyard, four archers the walls, and two warhorses stand in the stables. On Java: `/locate structure medieval:castle`. The **Castle Tower Kit** builds a smaller stone tower with an archer on top, its door towards you.
+
+### The dragon's lair
+A rocky hill in the forests, taigas and windswept hills, with a dark cave mouth in its side. Inside, on a heap of gold blocks, lies the dragon, with three chests of treasure round its hoard, the bones of those who came before and magma glowing in the floor. On Java: `/locate structure medieval:dragon_lair`.
 
 ### Things
 | Item | What it does | Crafting |
@@ -28,6 +32,8 @@ Rare, on plains and meadows: a curtain wall with battlements and a tower at each
 | Catapult | The same, 8–56 blocks, reloads twice as fast, and also throws Fire Pots | Oak log, planks, slabs, string |
 | Fire Pot | Catapult ammunition that bursts into flames | Bricks, coal, a fire charge |
 | Longsword, Knight's Sword, Great Sword | Iron, diamond and a slow two-handed blade that hits like a hammer | Iron / diamonds, gold, a stick |
+| Dragonslayer | The best sword of all | A Knight's Sword and four Dragon Scales |
+| Dragon Scale | For the Dragonslayer | From dragons and their hoards |
 | Lance | Hits harder the faster your mount goes | Iron, a stick, blue wool |
 | Longbow | Its arrows hit harder | A bow, string and sticks |
 | Fire Arrow | Sets what it hits on fire, and grass and wood where it lands. On Java, bows and crossbows shoot them too | An arrow and coal (or charcoal) |
@@ -78,10 +84,10 @@ On Bedrock the Script API in `src/packs/behavior_pack/scripts/` runs the siege e
 
 | Path | What it is |
 | --- | --- |
-| `src/creatures/` | The seven beings |
+| `src/creatures/` | The eight beings |
 | `src/machines.mjs` | The trebuchet, the catapult, their missiles and the fire arrow |
 | `src/items.mjs`, `src/blocks.mjs` | Items, armour, blocks (with painted textures), recipes and icons |
-| `src/castle.mjs` | The castle and the kit tower |
+| `src/castle.mjs`, `src/lair.mjs` | The castle, the kit tower and the dragon's lair |
 | `src/i18n.mjs` | English and Danish texts for the game and the website |
 | `src/lib/` | Generators: body plans, model + UV packing, textures, animations, entity JSON, pack icon |
 | `src/packs/` | Hand-written pack files, including the Script API code in `behavior_pack/scripts/` |

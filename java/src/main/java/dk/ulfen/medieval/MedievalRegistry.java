@@ -152,6 +152,7 @@ public final class MedievalRegistry {
 			default -> EntityType.Builder.<FriendlyBeing>of(FriendlyBeing::new, MobCategory.CREATURE);
 		};
 		builder.sized(s.width(), s.height()).eyeHeight(s.height() * 0.88F).clientTrackingRange(10);
+		if (s.traits().fireImmune()) builder.fireImmune();
 		EntityType<? extends Mob> type = entity(s.id(), builder);
 		TYPES.put(s.id(), type);
 		FabricDefaultAttributeRegistry.register(type, switch (s.kind()) {

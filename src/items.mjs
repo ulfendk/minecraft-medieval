@@ -328,6 +328,24 @@ const ICONS = {
     '...OO.......OO..',
     '................',
   ], { W: '#7a5634', B: '#5e4024', P: '#6a4a2c', I: '#4a4c52', S: '#8a8a8a', O: '#3a2414' }],
+  dragon_scale: [[
+    '................',
+    '................',
+    '......RRRR......',
+    '.....RrrrrR.....',
+    '....RrrYYrrR....',
+    '....RrYYYYrR....',
+    '...RrrYYYYrrR...',
+    '...RrrrYYrrrR...',
+    '...RrrrrrrrrR...',
+    '....RrrrrrrR....',
+    '....RRrrrrRR....',
+    '.....RRrrRR.....',
+    '......RRRR......',
+    '.......RR.......',
+    '................',
+    '................',
+  ], { R: '#6a0e0a', r: '#b0201a', Y: '#e8b830' }],
   castle_kit: [[
     '................',
     '..G.G.G..G.G.G..',
@@ -374,6 +392,7 @@ export const SWORDS = {
   longsword: { damage: 7, speed: -2.4, tier: 'iron', durability: 300 },
   knights_sword: { damage: 8, speed: -2.4, tier: 'diamond', durability: 1700 },
   great_sword: { damage: 11, speed: -3.0, tier: 'iron', durability: 450 },
+  dragonslayer: { damage: 10, speed: -2.6, tier: 'diamond', durability: 2400 },
 };
 
 /** The lance: a little damage on foot; riding, more the faster the horse goes. */
@@ -467,6 +486,7 @@ export const items = [
   sword('longsword', 'Longsword', swordIcon({ len: 9 })),
   sword('knights_sword', 'Knight’s Sword', swordIcon({ blade: '#e8f4ff', guard: '#e8b830', grip: '#2a48a8', len: 10 })),
   sword('great_sword', 'Great Sword', swordIcon({ blade: '#b8bec8', guard: '#5a5e68', grip: '#2a1a10', len: 10, wide: true })),
+  sword('dragonslayer', 'Dragonslayer', swordIcon({ blade: '#f0e0d0', guard: '#b0201a', grip: '#2a1a10', len: 10, wide: true })),
   { id: 'lance', name: 'Lance', kind: 'lance', category: 'equipment', stack: 1, lance: LANCE, icon: pixelIcon(...ICONS.lance) },
   { id: 'longbow', name: 'Longbow', kind: 'bow', category: 'equipment', stack: 1, bow: LONGBOW, icon: pixelIcon(...ICONS.longbow) },
   { id: 'fire_arrow', name: 'Fire Arrow', kind: 'arrow', category: 'equipment', stack: 64, arrow: FIRE_ARROW, icon: pixelIcon(...ICONS.fire_arrow) },
@@ -488,6 +508,7 @@ export const items = [
   { id: 'trebuchet', name: 'Trebuchet', kind: 'engine', category: 'equipment', stack: 1, icon: pixelIcon(...ICONS.trebuchet) },
   { id: 'catapult', name: 'Catapult', kind: 'engine', category: 'equipment', stack: 1, icon: pixelIcon(...ICONS.catapult) },
   { id: 'fire_pot', name: 'Fire Pot', kind: 'basic', category: 'equipment', stack: 16, icon: pixelIcon(...ICONS.fire_pot) },
+  { id: 'dragon_scale', name: 'Dragon Scale', kind: 'basic', category: 'items', stack: 64, icon: pixelIcon(...ICONS.dragon_scale) },
   { id: 'castle_kit', name: 'Castle Tower Kit', kind: 'kit', category: 'items', stack: 16, icon: pixelIcon(...ICONS.castle_kit) },
 ];
 
@@ -521,6 +542,7 @@ export const recipes = [
   shaped('longsword', [' I ', ' I ', 'GSG'], { I: 'iron_ingot', G: 'gold_nugget', S: 'stick' }),
   shaped('knights_sword', [' D ', ' D ', 'GSG'], { D: 'diamond', G: 'gold_ingot', S: 'stick' }),
   shaped('great_sword', [' I ', ' B ', 'ISI'], { I: 'iron_ingot', B: 'iron_block', S: 'stick' }),
+  shaped('dragonslayer', [' S ', 'SKS', ' S '], { S: own('dragon_scale'), K: own('knights_sword') }),
   shaped('lance', ['  I', ' S ', 'W  '], { I: 'iron_ingot', S: 'stick', W: 'blue_wool' }),
   shapeless('longbow', ['bow', 'string', 'stick', 'stick']),
   shaped('fire_arrow', ['C', 'A'], { C: 'coal', A: 'arrow' }, { count: 4 }),

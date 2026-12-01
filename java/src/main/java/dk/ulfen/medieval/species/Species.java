@@ -24,6 +24,7 @@ public record Species(
 	@Nullable Gift gift,
 	@Nullable Tame tame,
 	@Nullable Weapon weapon,
+	int guard,
 	List<String> hunts,
 	@Nullable Ride ride,
 	@Nullable Barding barding,
@@ -42,8 +43,9 @@ public record Species(
 		return kind.equals("companion");
 	}
 
-	public boolean archer() {
-		return weapon != null && weapon.type().equals("bow");
+	/** Shoots: an archer's bow or a dragon's fiery breath. */
+	public boolean ranged() {
+		return weapon != null;
 	}
 
 	public boolean hasAnimation(String name) {
@@ -55,8 +57,8 @@ public record Species(
 
 	public record Tame(List<String> items, float chance) {}
 
-	/** An archer's bow: seconds between shots and how far it shoots. */
-	public record Weapon(String type, float intervalMin, float intervalMax, float range) {}
+	/** A bow (fire arrows) or breath (bursts of fireballs): seconds between shots, how far, and shots per burst. */
+	public record Weapon(String type, float intervalMin, float intervalMax, float range, int burst) {}
 
 	/** The warhorse: its speed when ridden, the rider's seat height, and its charge. */
 	public record Ride(double speed, double seat, Charge charge) {
@@ -65,7 +67,7 @@ public record Species(
 
 	public record Barding(double armor) {}
 
-	public record Traits(boolean noFall) {}
+	public record Traits(boolean noFall, boolean fireImmune) {}
 
 	public record Sounds(String ambient, String hurt, String death, String step, float pitchMin, float pitchMax, int interval) {}
 

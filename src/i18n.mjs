@@ -5,7 +5,7 @@ export const LOCALES = ['en_US', 'da_DK'];
 
 const GAME = {
   en_US: {
-    description: 'Stone castles, knights and Black Knights, archers with fire arrows, the King and the Princess, warhorses, swords and armour, trebuchets and catapults.',
+    description: 'Stone castles, knights and Black Knights, archers with fire arrows, the King and the Princess, warhorses, swords and armour, trebuchets and catapults, and dragons on their hoards.',
     egg: (name) => `${name} Spawn Egg`,
     itemGroup: 'Knights & Castles',
     gift_king: 'Arise, Sir Knight! Take this for your service.',
@@ -29,7 +29,7 @@ const GAME = {
     portcullisDown: 'The portcullis comes down.',
   },
   da_DK: {
-    description: 'Stenborge, riddere og sorte riddere, bueskytter med brandpile, kongen og prinsessen, krigsheste, sværd og rustninger, blider og katapulter.',
+    description: 'Stenborge, riddere og sorte riddere, bueskytter med brandpile, kongen og prinsessen, krigsheste, sværd og rustninger, blider og katapulter og drager på deres skatte.',
     egg: (name) => `${name}-spawnæg`,
     itemGroup: 'Riddere og borge',
     gift_king: 'Rejs dig, herr ridder! Tag dette for din tjeneste.',
@@ -78,6 +78,8 @@ const DA_ITEMS = {
   catapult: 'Katapult',
   fire_pot: 'Brandkrukke',
   castle_kit: 'Borgtårn-byggesæt',
+  dragonslayer: 'Dragedræber',
+  dragon_scale: 'Drageskæl',
 };
 
 const DA_BLOCKS = {
@@ -106,12 +108,12 @@ export function blockName(locale, block) {
 export const NAMES = {
   en_US: {
     knight: 'Knight', black_knight: 'Black Knight', castle_archer: 'Castle Archer', raider_archer: 'Raider Archer',
-    king: 'King', princess: 'Princess', warhorse: 'Warhorse',
+    king: 'King', princess: 'Princess', warhorse: 'Warhorse', dragon: 'Dragon',
     trebuchet: 'Trebuchet', catapult: 'Catapult', boulder: 'Boulder', fire_pot: 'Fire Pot', fire_arrow: 'Fire Arrow',
   },
   da_DK: {
     knight: 'Ridder', black_knight: 'Sort ridder', castle_archer: 'Borgbueskytte', raider_archer: 'Røverbueskytte',
-    king: 'Konge', princess: 'Prinsesse', warhorse: 'Krigshest',
+    king: 'Konge', princess: 'Prinsesse', warhorse: 'Krigshest', dragon: 'Drage',
     trebuchet: 'Blide', catapult: 'Katapult', boulder: 'Kampesten', fire_pot: 'Brandkrukke', fire_arrow: 'Brandpil',
   },
 };
@@ -152,8 +154,8 @@ const en = {
   allMods: 'All our mods',
   name: 'Knights & Castles',
   title: 'Knights & Castles – Minecraft add-on and mod',
-  description: 'Medieval battles for Minecraft Bedrock and Java Edition: stone castles with a King and a Princess, knights in shining armour and Black Knights, archers with fire arrows, warhorses and lances, swords and plate armour, and trebuchets and catapults that hurl boulders at the walls. Free download.',
-  tagline: 'Stone castles stand on the plains, banners on the walls and archers on the battlements. The King sits on his throne, the Princess waits in her tower, and the knights ride out on their great warhorses. But at night the Black Knights come with their raiders and their fire arrows – so wheel up the trebuchet and bring the walls down!',
+  description: 'Medieval battles for Minecraft Bedrock and Java Edition: stone castles with a King and a Princess, knights in shining armour and Black Knights, archers with fire arrows, warhorses and lances, swords and plate armour, trebuchets and catapults that hurl boulders at the walls, and dragons guarding their hoards of gold. Free download.',
+  tagline: 'Stone castles stand on the plains, banners on the walls and archers on the battlements. The King sits on his throne, the Princess waits in her tower, and the knights ride out on their great warhorses. But at night the Black Knights come with their raiders and their fire arrows – so wheel up the trebuchet and bring the walls down! And deep in the hills, dragons lie on their hoards of gold.',
   download: 'iPad, phone, console & Windows: Bedrock',
   downloadJava: 'Mac & PC: Java Edition',
   which: '<b>Which one do I need?</b> Playing on an <b>iPad</b>, iPhone, Android, Xbox, PlayStation, Switch or Minecraft for Windows? That is <b>Bedrock Edition</b> – take the first download. Playing on a computer with the Minecraft <b>Java Edition</b> launcher (Mac, Windows or Linux)? Take the Java download. Not sure? If you bought Minecraft in the App Store or Google Play, it is Bedrock.',
@@ -185,7 +187,7 @@ const en = {
   released: 'released',
   install: 'Install',
   beingsTitle: 'Who lives here',
-  beingsLede: 'The castle folk and their warhorses – and the Black Knights who ride against them at night.',
+  beingsLede: 'The castle folk and their warhorses, the Black Knights who ride against them at night – and the dragons.',
   kinds: { hostile: 'Hostile', neutral: 'Guard', passive: 'Peaceful', companion: 'Can be won over' },
   whereLabel: 'Where',
   whatLabel: 'What it does',
@@ -196,12 +198,14 @@ const en = {
     raider_archer: ['With the Black Knights at night.', 'A masked raider with a longbow and a quiver of fire arrows. Its arrows set you – and the grass, and wooden houses – on fire.'],
     king: ['On his throne in the castle’s keep.', 'The King in his crown and ermine-trimmed robe. Bring him a gold ingot and he rewards your service with a Royal Reward: emeralds, gold, golden apples, fire arrows, a sword, a lance, a piece of plate, barding – once in a while his own crown. At most once a minute.'],
     princess: ['At the top of her tower in the castle.', 'The Princess in her rose-pink gown and tall hennin with a veil. Bring her a flower and she gives you a golden apple (at most once a minute) – and golden apples are what wins a warhorse.'],
+    dragon: ['In its lair: a rocky hill in the forests, taigas and windswept hills.', 'A great red dragon with ivory horns, a spiked tail and glowing yellow eyes, lying on its hoard of gold. It never strays far from its treasure, and meets whoever comes near with bursts of fire. Slay it for its scales, gold and diamonds – and the chests of its hoard.'],
     warhorse: ['Plains, meadows and savannas, in small herds, and in the castle stables.', 'A great black destrier with a white blaze and feathered hooves, already saddled. Give it a golden apple and it is yours: use it with an empty hand to ride. Faster and tougher than a horse; at a gallop it knocks aside whatever is in its way. Put Warhorse Barding on it for a blue-and-gold caparison and a steel chanfron – and much less damage.'],
   },
   placesTitle: 'Places to find',
-  placesLede: 'Out on the plains, look for the banners.',
+  placesLede: 'Out on the plains, look for the banners. In the hills, look for the dark caves.',
   places: {
     castle: ['The stone castle', 'Rare, on plains and meadows: a curtain wall with battlements and a tower at each corner, a gatehouse with a portcullis (use it to raise it), a courtyard with stables and a well, and the keep – with the King on his throne, the treasury and the armoury, and the Princess at the top of her tower. Knights guard the courtyard and archers the walls. On Java, /locate structure medieval:castle shows the way.'],
+    dragon_lair: ['The dragon’s lair', 'A rocky hill in the forests, taigas and windswept hills, grassed over, with a dark cave mouth on one side. Inside, on a heap of gold blocks, lies the dragon, with chests of treasure round its hoard, the bones of those who came before and magma glowing in the floor. On Java, /locate structure medieval:dragon_lair shows the way.'],
     castle_tower: ['The Castle Tower Kit', 'Eight castle stones and a door make a kit that builds a stone tower in front of you, its door turned towards you: a room with a chest, a ladder to the battlements and an archer keeping watch on top.'],
   },
   gearTitle: 'To arms!',
@@ -210,7 +214,7 @@ const en = {
   gear: [
     ['The trebuchet', 'Oak logs, planks, a lead and cobblestone. Put it down, load it with cobblestone, then look at what you want to hit – up to 96 blocks away – and use it: the counterweight drops, the arm swings over and a boulder flies. Where it lands it knocks a crater into the walls (unless the mobGriefing rule is off). Sneak and hit it to pick it up.'],
     ['The catapult', 'A wheeled mangonel: shorter range (56 blocks), but it reloads twice as fast – and it throws fire pots as well as stones. A fire pot bursts into flames where it lands.'],
-    ['Swords', 'The Longsword (iron), the Knight’s Sword (diamond) and the Great Sword – slow, but it hits like a hammer.'],
+    ['Swords', 'The Longsword (iron), the Knight’s Sword (diamond) and the Great Sword – slow, but it hits like a hammer. And the Dragonslayer, forged from a Knight’s Sword and four Dragon Scales.'],
     ['The lance', 'Not much on foot. On a galloping warhorse, the faster you ride the harder it hits.'],
     ['Longbow and fire arrows', 'The longbow shoots harder than a bow. Fire arrows (an arrow and coal) set what they hit on fire, and the grass and wood where they land. On Java a bow and a crossbow shoot them too.'],
     ['Armour', 'Knight’s Plate (about diamond) with a blue tabard and a golden cross, and Squire’s Mail (about iron) with a red surcoat. The Black Knight’s Helm, a crown and a hennin are 3D when worn.'],
@@ -226,8 +230,8 @@ const da = {
   allMods: 'Alle vores mods',
   name: 'Riddere og borge',
   title: 'Riddere og borge – tilføjelse og mod til Minecraft',
-  description: 'Middelalderslag til Minecraft Bedrock og Java Edition: stenborge med en konge og en prinsesse, riddere i skinnende rustning og sorte riddere, bueskytter med brandpile, krigsheste og lanser, sværd og pladerustninger og blider og katapulter, der kaster kampesten mod murene. Gratis download.',
-  tagline: 'Stenborgene står på sletterne med skjolde på murene og bueskytter på brystværnet. Kongen sidder på sin trone, prinsessen venter i sit tårn, og ridderne rider ud på deres store krigsheste. Men om natten kommer de sorte riddere med deres røvere og brandpile – så kør bliden frem, og skyd murene ned!',
+  description: 'Middelalderslag til Minecraft Bedrock og Java Edition: stenborge med en konge og en prinsesse, riddere i skinnende rustning og sorte riddere, bueskytter med brandpile, krigsheste og lanser, sværd og pladerustninger blider og katapulter, der kaster kampesten mod murene, og drager, der vogter deres guldskatte. Gratis download.',
+  tagline: 'Stenborgene står på sletterne med skjolde på murene og bueskytter på brystværnet. Kongen sidder på sin trone, prinsessen venter i sit tårn, og ridderne rider ud på deres store krigsheste. Men om natten kommer de sorte riddere med deres røvere og brandpile – så kør bliden frem, og skyd murene ned! Og dybt inde i bakkerne ligger dragerne på deres guldskatte.',
   download: 'iPad, telefon, konsol & Windows: Bedrock',
   downloadJava: 'Mac & pc: Java Edition',
   which: '<b>Hvilken skal jeg bruge?</b> Spiller du på <b>iPad</b>, iPhone, Android, Xbox, PlayStation, Switch eller Minecraft til Windows? Så er det <b>Bedrock Edition</b> – tag den første download. Spiller du på en computer med Minecraft <b>Java Edition</b>-launcheren (Mac, Windows eller Linux)? Så tag Java-downloaden. I tvivl? Hvis Minecraft er købt i App Store eller Google Play, er det Bedrock.',
@@ -259,7 +263,7 @@ const da = {
   released: 'udgivet',
   install: 'Installér',
   beingsTitle: 'Hvem bor her',
-  beingsLede: 'Borgens folk og deres krigsheste – og de sorte riddere, der rider imod dem om natten.',
+  beingsLede: 'Borgens folk og deres krigsheste, de sorte riddere, der rider imod dem om natten – og dragerne.',
   kinds: { hostile: 'Fjendtlig', neutral: 'Vagt', passive: 'Fredelig', companion: 'Kan vindes' },
   whereLabel: 'Hvor',
   whatLabel: 'Hvad den gør',
@@ -270,12 +274,14 @@ const da = {
     raider_archer: ['Sammen med de sorte riddere om natten.', 'En maskeret røver med langbue og et kogger fuld af brandpile. Pilene sætter ild til dig – og til græsset og træhusene.'],
     king: ['På sin trone i borgens hovedtårn.', 'Kongen i krone og kåbe med hermelin. Giv ham en guldbarre, så belønner han din tjeneste med en kongelig belønning: smaragder, guld, gyldne æbler, brandpile, et sværd, en lanse, en del af en rustning, et hestedækken – en sjælden gang hans egen krone. Højst én gang i minuttet.'],
     princess: ['Øverst i sit tårn på borgen.', 'Prinsessen i rosa kjole og høj prinsessehat med slør. Giv hende en blomst, så giver hun dig et gyldent æble (højst én gang i minuttet) – og gyldne æbler er det, der vinder en krigshest.'],
+    dragon: ['I sin hule: en klippebakke i skovene, taigaen og de forblæste bjerge.', 'En stor rød drage med horn af elfenben, en hale med pigge og gule, glødende øjne, der ligger på sin guldskat. Den går aldrig langt fra skatten og møder alle, der kommer nær, med ild. Dræb den for dens skæl, guld og diamanter – og kisterne i dens skat.'],
     warhorse: ['Sletter, enge og savanner i små flokke og i borgens stalde.', 'En stor sort stridshest med hvid blis og fjerede hove – allerede sadlet. Giv den et gyldent æble, så er den din: brug den med tom hånd for at ride. Hurtigere og stærkere end en hest; i galop vælter den alt, hvad der står i vejen. Giv den et hestedækken på, så får den et blå-guld dækken og en stålpandeplade – og tager meget mindre skade.'],
   },
   placesTitle: 'Steder at finde',
-  placesLede: 'Ude på sletterne – hold øje med skjoldene.',
+  placesLede: 'Ude på sletterne – hold øje med skjoldene. I bakkerne – hold øje med de mørke huler.',
   places: {
     castle: ['Stenborgen', 'Sjælden, på sletter og enge: en ringmur med brystværn og et tårn i hvert hjørne, et porttårn med faldgitter (brug det for at hejse det op), en borggård med stalde og brønd, og hovedtårnet – med kongen på tronen, skatkammeret og våbenkammeret og prinsessen øverst i sit tårn. Riddere vogter borggården og bueskytter murene. På Java viser /locate structure medieval:castle vejen.'],
+    dragon_lair: ['Dragens hule', 'En klippebakke i skovene, taigaen og de forblæste bjerge, groet til med græs, med en mørk hulemunding i siden. Indenfor ligger dragen på en bunke guldblokke med kister fulde af skatte omkring sig, knoglerne af dem, der kom før, og magma, der gløder i gulvet. På Java viser /locate structure medieval:dragon_lair vejen.'],
     castle_tower: ['Borgtårn-byggesættet', 'Otte borgsten og en dør giver et byggesæt, der bygger et stentårn foran dig med døren vendt mod dig: et rum med en kiste, en stige op til brystværnet og en bueskytte, der holder vagt på toppen.'],
   },
   gearTitle: 'Til våben!',
@@ -284,7 +290,7 @@ const da = {
   gear: [
     ['Bliden', 'Egestammer, planker, en line og brosten. Sæt den ned, lad den med brosten, kig på det, du vil ramme – op til 96 blokke væk – og brug den: kontravægten falder, armen svinger over, og en kampesten flyver. Hvor den lander, slår den et krater i murene (medmindre spilreglen mobGriefing er slået fra). Snig og slå på den for at samle den op.'],
     ['Katapulten', 'En katapult på hjul: kortere rækkevidde (56 blokke), men den lades dobbelt så hurtigt – og den kaster brandkrukker såvel som sten. En brandkrukke går op i flammer, hvor den lander.'],
-    ['Sværd', 'Langsværdet (jern), riddersværdet (diamant) og tohåndssværdet – langsomt, men det rammer som en hammer.'],
+    ['Sværd', 'Langsværdet (jern), riddersværdet (diamant) og tohåndssværdet – langsomt, men det rammer som en hammer. Og dragedræberen, smedet af et riddersværd og fire drageskæl.'],
     ['Lansen', 'Ikke meget værd til fods. På en krigshest i galop rammer den hårdere, jo hurtigere du rider.'],
     ['Langbue og brandpile', 'Langbuen skyder hårdere end en bue. Brandpile (en pil og kul) sætter ild til det, de rammer, og til græs og træ, hvor de lander. På Java kan en bue og en armbrøst også skyde dem.'],
     ['Rustninger', 'Ridderrustning (cirka som diamant) med blå våbenkjortel og et gyldent kors og væbnerringbrynje (cirka som jern) med rød kjortel. Den Sorte Ridders hjelm, en krone og en prinsessehat er 3D, når du har dem på.'],

@@ -197,6 +197,34 @@ public class MedievalGameTests {
 		helper.succeed();
 	}
 
+	/** The dragon's lair loads as a structure: the dragon on its hoard (it stays), three chests and a heap of gold. */
+	@GameTest(structure = "medieval:dragon_lair", maxTicks = 100)
+	public void dragonLair(GameTestHelper helper) {
+		var level = helper.getLevel();
+		if (level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getValue(MedievalRegistry.id("dragon_lair")) == null) helper.fail("No dragon_lair structure");
+		AABB area = helper.getBounds();
+		var dragons = level.getEntitiesOfClass(HostileBeing.class, area, m -> m.getType() == MedievalRegistry.type("dragon"));
+		if (dragons.size() != 1) helper.fail(dragons.size() + " dragons in the lair, expected 1");
+		else if (dragons.get(0).removeWhenFarAway(1000) || !dragons.get(0).fireImmune()) helper.fail("The dragon may despawn, or burn");
+		long chests = BlockPos.betweenClosedStream(area.deflate(0.5)).filter(p -> level.getBlockState(p).is(Blocks.CHEST)).count();
+		long gold = BlockPos.betweenClosedStream(area.deflate(0.5)).filter(p -> level.getBlockState(p).is(Blocks.GOLD_BLOCK)).count();
+		if (chests != 3) helper.fail(chests + " chests in the hoard, expected 3");
+		if (gold < 20) helper.fail("Only " + gold + " gold blocks in the hoard");
+		helper.succeed();
+	}
+
+	/** A dragon breathes fire: bursts of fireballs at whoever comes near. */
+	@GameTest(maxTicks = 200)
+	public void dragonBreathesFire(GameTestHelper helper) {
+		HostileBeing dragon = helper.spawn(MedievalRegistry.<HostileBeing>type("dragon"), new BlockPos(2, 1, 2));
+		var pig = helper.spawn(net.minecraft.world.entity.EntityTypes.PIG, new BlockPos(6, 1, 6));
+		dragon.logic().shootAt(pig);
+		helper.succeedWhen(() -> {
+			var balls = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball.class, dragon.getBoundingBox().inflate(12), b -> b.getOwner() == dragon);
+			if (balls.isEmpty() && !pig.isOnFire()) helper.fail("No fire from the dragon");
+		});
+	}
+
 	/** The castle loads as a structure, and brings its people, horses and chests (the test runs inside it). */
 	@GameTest(structure = "medieval:castle", maxTicks = 100)
 	public void castle(GameTestHelper helper) {

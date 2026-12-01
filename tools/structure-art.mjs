@@ -37,14 +37,27 @@ const MATERIALS = {
   throne: '#a01828',
   shield: '#2a48a8',
   portcullis: { base: '#3a3c42', layers: [region('#5a5c62', ({ i, j }) => i % 2 === 0 || j % 2 === 0)] },
+  stone_rock: { base: '#8a8a8a', layers: [mottle(0.15)] },
+  andesite: { base: '#8a8a86', layers: [mottle(0.2, { scale: 2 })] },
+  mossy_cobble: { base: '#6a7a5a', layers: [mottle(0.25, { scale: 2 })] },
+  raw_gold: { base: '#d8a040', layers: [mottle(0.2)] },
+  bone: '#e8e0c8',
+  magma: { base: '#e05a1a', glow: true, shading: 0 },
+  cobweb: '#e8e8e8',
+  lair_heart: '#7a7a7a',
   castle_heart: '#9a968c',
   tower_heart: '#9a968c',
 };
 
 /** The structure (above its foundation) as a model of cubes, one per visible block. */
+/** Rock and earth of the dragon's lair, cut away at the front so the hoard shows. */
+const ROCK = new Set(['stone_rock', 'andesite', 'mossy_cobble', 'grass', 'dirt', 'cobweb']);
+
 export function structureModel(name, B = 2) {
   const st = STRUCTURES[name];
-  const l = st.layout();
+  const full = st.layout();
+  const cut = name === 'dragon_lair';
+  const l = cut ? { ...full, at: (x, y, z) => (y >= st.spec.skirt && z > 13 && ROCK.has(full.at(x, y, z)) ? 'air' : full.at(x, y, z)) } : full;
   const [sx, sy, sz] = l.size;
   const skirt = st.spec.skirt;
   const solid = (x, y, z) => {

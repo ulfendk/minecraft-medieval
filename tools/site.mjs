@@ -42,7 +42,7 @@ for (const m of creatures) {
 }
 await writeFile(join(OUT, 'img', 'engine.png'), render(models[trebuchet.id].geo.geometry, models[trebuchet.id].texture, { yaw: 125, pitch: 15, size: 640 }));
 await mkdir(join(OUT, 'img', 'places'), { recursive: true });
-for (const name of ['castle', 'castle_tower']) await writeFile(join(OUT, 'img', 'places', `${name}.png`), structurePicture(name, { size: 560 }));
+for (const name of ['castle', 'dragon_lair', 'castle_tower']) await writeFile(join(OUT, 'img', 'places', `${name}.png`), structurePicture(name, { size: 560 }));
 // All of them side by side, for the README.
 const lineupCell = 240;
 await writeFile(join(OUT, 'img', 'lineup.png'), sheet([...creatures.map((m) => render(models[m.id].geo.geometry, models[m.id].texture, { yaw: 35, size: lineupCell, scale: 4.5, floor: true })), ...ENGINES.map((e) => render(models[e.id].geo.geometry, models[e.id].texture, { yaw: 125, pitch: 15, size: lineupCell }))], { cols: 9, cell: lineupCell, background: [42, 56, 96, 255] }));
@@ -135,7 +135,7 @@ ${alternates}
 html { overflow-x: hidden; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: hidden;
   background-image: radial-gradient(circle at 20% 10%, rgb(42 72 168 / .07), transparent 40%), radial-gradient(circle at 80% 60%, rgb(200 150 30 / .07), transparent 45%); background-attachment: fixed; }
-img { image-rendering: pixelated; max-width: 100%; }
+img { image-rendering: pixelated; max-width: 100%; height: auto; }
 a { color: var(--accent); }
 h1, h2 { font-family: "Cinzel Decorative", Georgia, serif; font-weight: 700; line-height: 1.1; letter-spacing: .01em; }
 h3 { font-family: "Pixelify Sans", system-ui, sans-serif; font-weight: 500; }

@@ -106,6 +106,12 @@ public class FriendlyBeing extends PathfinderMob implements Being, RangedAttackM
 	}
 
 	@Override
+	public void aiStep() {
+		super.aiStep();
+		if (this.level() instanceof ServerLevel level) logic().tick(level);
+	}
+
+	@Override
 	public void performRangedAttack(LivingEntity target, float power) {
 		logic().shootAt(target);
 	}

@@ -10,6 +10,7 @@ import { CREATURES } from '../src/creatures/index.mjs';
 import { items, itemById, REWARD_LOOT, recipes, SWORDS } from '../src/items.mjs';
 import { blockById, blocks, PORTCULLIS_BOX, THRONE_MODEL } from '../src/blocks.mjs';
 import { CASTLE, castleLayout, towerLayout } from '../src/castle.mjs';
+import { LAIR, lairLayout } from '../src/lair.mjs';
 import { ENGINES, FLIGHT, MISSILES, siegeShot } from '../src/machines.mjs';
 import { blockName, itemName, LOCALES, NAMES } from '../src/i18n.mjs';
 import { NS } from '../src/lib/constants.mjs';
@@ -121,13 +122,35 @@ test('the castle has walls, a gate, a throne, chests and a marker', () => {
 });
 
 test('the structure files read back', () => {
-  for (const [name, make] of [['castle', castleLayout], ['castle_tower', towerLayout]]) {
+  for (const [name, make] of [['castle', castleLayout], ['castle_tower', towerLayout], ['dragon_lair', lairLayout]]) {
     const bedrock = readNbt(mcstructure(name));
     assert.deepEqual(bedrock.size, make().size);
     const java = readNbt(gunzipSync(javaTemplate(name)), { little: false });
     assert.equal(java.entities.length, make().residents.length);
-    assert.ok(java.palette.some((p) => p.id === `${NS}:castle_flagstones`));
   }
+});
+
+test('the dragon lies on its hoard in a cave it fits in, with a way in', () => {
+  const layout = lairLayout();
+  const kinds = new Map();
+  const [sx, sy, sz] = layout.size;
+  for (let x = 0; x < sx; x++) for (let y = 0; y < sy; y++) for (let z = 0; z < sz; z++) {
+    const k = layout.at(x, y, z);
+    kinds.set(k, (kinds.get(k) ?? 0) + 1);
+  }
+  assert.equal(kinds.get('chest'), LAIR.chests.length);
+  assert.equal(kinds.get('lair_heart'), 1);
+  assert.ok(kinds.get('gold') >= 20, 'a heap of gold');
+  const [{ type, pos: [x, y, z] }] = layout.residents;
+  assert.equal(type, 'dragon');
+  const dragon = CREATURES.find((c) => c.id === 'dragon');
+  const tall = Math.ceil(dragon.size[1]);
+  for (let h = 0; h < tall; h++) for (const dx of [-1, 0, 1]) for (const dz of [-1, 0, 1]) {
+    assert.equal(layout.at(x + dx, y + h, z + dz), 'air', `the dragon has no room at ${[x + dx, y + h, z + dz]}`);
+  }
+  // From the dragon's spot straight out through the mouth to the open air.
+  for (let zz = z; zz < sz - 1; zz++) assert.equal(layout.at(LAIR.mouth[0] + 1, LAIR.skirt, zz), 'air', `the way out is blocked at z ${zz}`);
+  assert.ok(dragon.guard > 0 && dragon.resident && dragon.spawn.length === 0, 'dragons live only in their lairs and stay there');
 });
 
 test('the block models stay inside what Bedrock allows', () => {

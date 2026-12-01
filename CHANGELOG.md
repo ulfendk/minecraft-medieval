@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.0] - 2026-12-01
+- Dragons: great red dragons with ivory horns and glowing eyes, each lying on its hoard of gold in a lair – a rocky hill with a cave mouth in the forests, taigas and windswept hills. A dragon never strays far from its treasure and meets whoever comes near with bursts of fire. On Java: `/locate structure medieval:dragon_lair`.
+- The hoard: a heap of gold blocks, chests of treasure (gold, emeralds, diamonds, golden apples, a crown, knight's gear), bones and glowing magma.
+- Dragon Scales (from dragons and their hoards) and the Dragonslayer, forged from a Knight's Sword and four scales.
+- Website: the pictures keep their shape on narrow screens; the lair is shown cut open.
+
 ## [0.1.0] - 2026-12-01
 First release, for Bedrock and Java (Fabric 26.3):
 - Stone castles on plains and meadows: curtain walls with battlements and corner towers, a gatehouse with a portcullis, a courtyard with stables and a well, and the keep with the throne room, the armoury and the treasury, and the Princess's tower. On Java: `/locate structure medieval:castle`.

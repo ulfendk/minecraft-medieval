@@ -52,6 +52,18 @@ public class HostileBeing extends Monster implements Being, RangedAttackMob {
 	}
 
 	@Override
+	public void aiStep() {
+		super.aiStep();
+		if (this.level() instanceof ServerLevel level) logic().tick(level);
+	}
+
+	/** The dragon stays by its hoard: it never despawns. */
+	@Override
+	public boolean removeWhenFarAway(double distance) {
+		return species().guard() == 0 && super.removeWhenFarAway(distance);
+	}
+
+	@Override
 	public void performRangedAttack(LivingEntity target, float power) {
 		logic().shootAt(target);
 	}
