@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "medieval",
+	"version": "${version}",
+	"name": "Knights & Castles",
+	"description": "Stone castles with a King and a Princess, knights and Black Knights, archers with fire arrows, warhorses and lances, swords and plate armour, and trebuchets and catapults that hurl boulders.",
+	"authors": [
+		"ulfendk"
+	],
+	"contact": {
+		"homepage": "https://ulfendk.github.io/minecraft-medieval/",
+		"sources": "https://github.com/ulfendk/minecraft-medieval",
+		"issues": "https://github.com/ulfendk/minecraft-medieval/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/medieval/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dk.ulfen.medieval.Medieval"
+		],
+		"client": [
+			"dk.ulfen.medieval.client.MedievalClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"geckolib": ">=5.5"
+	}
+}

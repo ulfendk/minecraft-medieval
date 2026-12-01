@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "medieval-test",
+	"version": "1.0.0",
+	"name": "Knights & Castles tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"dk.ulfen.medieval.test.MedievalGameTests"
+		],
+		"fabric-client-gametest": [
+			"dk.ulfen.medieval.test.MedievalClientGameTest"
+		]
+	},
+	"depends": {
+		"medieval": "*"
+	}
+}
